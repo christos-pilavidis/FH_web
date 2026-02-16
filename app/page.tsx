@@ -1,7 +1,7 @@
 import { serviceSectionData } from '@/data/service-section/v1/home-page';
 import { Footer } from '@/src/layout/footer/v1';
 import { MainHeader } from '@/src/layout/header';
-import { CtaSection } from '@/src/sections/cta/v1';
+//import { CtaSection } from '@/src/sections/cta/v1';
 import { Hero } from '@/src/sections/hero/v1';
 import { ServiceSection } from '@/src/sections/service/v1';
 import { Metadata } from 'next';
@@ -21,7 +21,7 @@ export default function Page() {
         portraitMediaSrc="/assets/images/hero/video_mobile.mp4"
       />
       <ServiceSection className="!pb-0" {...serviceSectionData} />
-      <CtaSection />
+      {/*<CtaSection />*/}
       <Footer />
       <CookieConsent />
     </>

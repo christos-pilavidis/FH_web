@@ -14,7 +14,9 @@ export const teamSectionData: TeamSectionProps = {
       },
 
       name: 'Mortal Oath',
-      about: 'Coming Soon',
+      about: '',
+      gameId: 1844,
+      
     },
   ],
 };

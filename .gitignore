@@ -1,2 +1,33 @@
 # .gitignore
+# dependencies
+node_modules/
+
+# next build output
+.next/
+out/
+
+# production build
+build/
+
+# environment variables
+.env
 .env.local
+.env*.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Netlify (optional cache)
+.netlify
+
