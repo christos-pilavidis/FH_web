@@ -39,16 +39,16 @@ export function HeroSection({ title, breadcrumbItems }: HeroSectionProps) {
 
   return (
     <section
-      className={`section-padding-primary relative flex items-center ${isMobile ? 'min-h-[350px]' : 'min-h-[450px]'}`}
+className={`section-padding-primary relative flex items-center ${isMobile ? 'min-h-[85vw]' : 'min-h-[450px]'}`}
     >
-      <Image
-        priority
-        src={isMobile ? mobileBannerImage.src : bannerImage.src}
-        alt={`${process.env.NEXT_PUBLIC_SITE_NAME} banner ${isMobile ? 'mobile' : 'desktop'}`}
-        layout="fill"
-        objectFit="cover"
-        className="pointer-events-none object-cover"
-      />
+     <Image
+  priority
+  src={isMobile ? mobileBannerImage.src : bannerImage.src}
+  alt={`${process.env.NEXT_PUBLIC_SITE_NAME} banner ${isMobile ? 'mobile' : 'desktop'}`}
+  layout="fill"
+  objectFit="contain"
+className={`pointer-events-none ${isMobile ? 'object-cover object-top' : 'object-contain object-center'}`}
+/>
 
       <span className="absolute inset-0 bg-gradient-1 from-white/0 to-white dark:from-accent-900/0 dark:to-accent-900"></span>
 
