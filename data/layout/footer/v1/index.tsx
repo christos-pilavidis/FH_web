@@ -1,5 +1,5 @@
 import { FooterSectionProps } from '@/src/layout/footer/v1';
-import { FaFacebookF, FaTwitter, FaInstagram } from 'react-icons/fa6';
+//import { FaFacebookF, FaTwitter, FaInstagram } from 'react-icons/fa6';
 
 export const footerSectionData: FooterSectionProps = {
   columnOne: {
@@ -52,7 +52,7 @@ export const footerSectionData: FooterSectionProps = {
     ],
   },
   footerBottom: {
-    copyrightText: '© 2024 Foxhound Games Ltd | All Rights Reserved',
+    copyrightText: '© 2026 Foxhound Games Ltd | All Rights Reserved',
 
     links: [
       {

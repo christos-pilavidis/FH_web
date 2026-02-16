@@ -25,9 +25,9 @@ export function Header() {
     <header
       className={cn(
         'left-0 right-0 top-0 z-99 mx-auto hidden w-full py-[26px] lg:block',
-        isSticky
-          ? 'sticky-header fixed left-0 top-0 w-full animate-fadeInDown bg-white/90 backdrop-blur-md [box-shadow:0px_0px_15px_10px_rgba(58,0,81,.4)] dark:bg-accent-900/90'
-          : 'absolute'
+       isSticky
+  ? 'sticky-header fixed left-0 top-0 w-full animate-fadeInDown bg-white/90 backdrop-blur-md [box-shadow:0px_0px_15px_10px_rgba(58,0,81,.4)] dark:bg-accent-900/90'
+  : 'absolute bg-black/40 backdrop-blur-sm'
       )}
     >
       <Container>

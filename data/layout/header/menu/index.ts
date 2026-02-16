@@ -7,7 +7,7 @@ export const menuItemsProps: HeaderProps['menuItems'] = [
   },
   {
     label: 'Games',
-    href: '/team',
+    href: '/games',
   },
   {
     label: 'About Us',
