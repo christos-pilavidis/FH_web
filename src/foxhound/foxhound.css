@@ -693,9 +693,28 @@ body {
   justify-content: center;
   width: 88px;
   height: 88px;
+  border: 1.5px solid rgba(244, 239, 230, 0.75);
   border-radius: 50%;
-  background: var(--fh-accent);
-  color: #fff;
+  background: rgba(8, 8, 11, 0.28);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.4);
+  color: var(--fh-bone);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* the play triangle sits slightly right so it looks centred */
+.fh-play-icon svg {
+  margin-left: 3px;
+}
+
+.fh-thumb:hover .fh-play-icon,
+.fh-thumb:focus-visible .fh-play-icon {
+  border-color: var(--fh-bone);
+  background: rgba(244, 239, 230, 0.16);
+  transform: scale(1.08);
 }
 
 .fh-play-text {
@@ -1056,6 +1075,10 @@ body {
 .fh-details td {
   vertical-align: middle;
   font-weight: 500;
+}
+
+.fh-details td > div + div {
+  margin-top: 6px;
 }
 
 .fh-info-note {
@@ -1741,6 +1764,13 @@ body {
     right: 12px;
     bottom: 12px;
     width: auto;
+  }
+}
+
+/* Two RTP values get a line of their own where the cards are narrow. */
+@media (max-width: 520px), (min-width: 821px) and (max-width: 1080px) {
+  .fh-stats > div:first-child {
+    flex-basis: 100%;
   }
 }
 

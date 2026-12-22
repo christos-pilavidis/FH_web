@@ -6,6 +6,9 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { CloseIcon, MenuIcon } from './icons';
 
+// Used in a plain link, because next/link loses the # part on Netlify.
+const CONTACT_HREF = '/#contact';
+
 const links = [
   { href: '/', label: 'Home' },
   { href: '/games', label: 'Games' },
@@ -70,12 +73,12 @@ export function SiteHeader() {
         >
           {navLinks}
         </div>
-        <Link
-          href="/#contact"
+        <a
+          href={CONTACT_HREF}
           className="fh-btn fh-btn--accent fh-btn--small fh-navcta"
         >
           Get in touch
-        </Link>
+        </a>
         <button
           type="button"
           className="fh-burger"
@@ -90,13 +93,13 @@ export function SiteHeader() {
       {open && (
         <div id="fh-mobile-menu" className="fh-mobmenu">
           {navLinks}
-          <Link
-            href="/#contact"
+          <a
+            href={CONTACT_HREF}
             onClick={close}
             className="fh-btn fh-btn--accent"
           >
             Get in touch
-          </Link>
+          </a>
         </div>
       )}
     </header>

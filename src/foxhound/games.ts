@@ -16,7 +16,8 @@ export interface Game {
   intro: string;
   stats: { label: string; value: string }[];
   features: { title: string; text: string }[];
-  details: { label: string; value: string }[];
+  /** A list is shown with one item per line. */
+  details: { label: string; value: string | string[] }[];
 }
 
 const ART = '/assets/images/foxhound';
@@ -28,7 +29,7 @@ export const games: Game[] = [
     slug: 'crown-of-the-undying',
     title: 'Crown of the Undying',
     gameId: 2182,
-    status: 'Latest release',
+    status: 'Out now',
     theme: 'Gothic, dark fantasy',
     keyArt: { src: `${ART}/crown-key-art.jpg`, width: 965, height: 1097 },
     squareArt: { src: `${ART}/crown-square.webp`, width: 1000, height: 1000 },
@@ -41,34 +42,34 @@ export const games: Game[] = [
     intro:
       'Set in a fallen kingdom ruled by the Usurper, Crown of the Undying is a 6×5 cluster-pays slot with cascading wins. Every spin marks one position on the grid, and a high-paying symbol landing on The Mark activates its ability. Three FS symbols trigger Reign of the Usurper, 10 free spins with enhanced abilities and a max win of 10,000x the bet.',
     stats: [
-      { label: 'RTP', value: '96.26%' },
+      { label: 'RTP', value: '96.26% / 94.33%' },
       { label: 'Volatility', value: 'High' },
       { label: 'Max win', value: '10,000×' },
     ],
     features: [
       {
         title: 'The Mark',
-        text: 'A random grid position is marked on every spin. When a high-paying symbol lands on it, including during cascades, that symbol’s ability activates.',
-      },
-      {
-        title: 'Sword',
-        text: 'After wins resolve, three swords drop, one of them on The Mark’s reel. Each clears its reel, leaving Wilds and Prize symbols, to open new cluster chances.',
+        text: 'At the start of each spin, The Mark appears on one random grid position. When a high-paying symbol lands on it, that symbol’s feature is activated.',
       },
       {
         title: 'Archer',
-        text: 'Fires three Wilds to random positions on the grid. They stay in place until they are used in a win.',
+        text: 'When the Archer lands on The Mark, it shoots 3 Wild symbols onto random positions. They remain until they are part of a winning cluster or the round ends.',
       },
       {
         title: 'Sarcophagus',
-        text: 'Consumes a symbol and turns it into a hidden-prize Wild, which reveals a value from 10x to 500x when it reaches the bottom of the grid.',
+        text: 'When the Priestess lands on The Mark, a random symbol becomes a Sarcophagus that acts as a Wild. At the bottom of the grid, it reveals a prize of 10x to 500x the bet.',
+      },
+      {
+        title: 'Sword',
+        text: 'When the Knight lands on The Mark, 3 swords drop after all wins are processed. Each one clears its reel, except Wilds and Sarcophagus symbols, so new symbols can cascade.',
       },
       {
         title: 'Total Multiplier',
-        text: 'Each cluster fills one stack, and a cluster on The Mark fills three. Every three stacks award a random 2x to 100x multiplier, and up to three combine into the Total Multiplier.',
+        text: 'Each winning cluster fills 1 stack, or 3 stacks if it includes The Mark. For every 3 filled stacks, a random multiplier of 2x to 100x is added.',
       },
       {
         title: 'Reign of the Usurper',
-        text: 'Three FS symbols award 10 free spins with enhanced abilities: Archer fires five Wilds, Sarcophagus consumes two positions, Sword clears the whole grid, and multiplier stacks persist.',
+        text: 'Land 3 FS scatters to trigger 10 free spins. The Total Multiplier does not reset between spins, and the Archer, Sarcophagus and Sword features are enhanced.',
       },
     ],
     details: [
@@ -81,9 +82,12 @@ export const games: Game[] = [
       { label: 'Max win', value: '10,000× bet' },
       { label: 'Bet levels', value: '€0.10 – €100' },
       {
-        label: 'Bonus features',
-        value:
-          'The Mark, character abilities, Total Multiplier, Reign of the Usurper free spins, FeatureSpins',
+        label: 'Bonus buy options',
+        value: [
+          'BonusHunt FeatureSpins™',
+          'Hallowed Death FeatureSpins™',
+          'Reign of the Usurper',
+        ],
       },
     ],
   },
@@ -107,26 +111,26 @@ export const games: Game[] = [
     intro:
       'Set in a demon-haunted version of Japan’s Sengoku period, Mortal Oath is a 5×3 slot with 9 fixed paylines. Corrupted Hunter wilds expand with multipliers from 2x to 100x, and three scatters trigger Night of the Hunt, a hold-and-win bonus with a max win of 10,000x the bet.',
     stats: [
-      { label: 'RTP', value: '96.32%' },
+      { label: 'RTP', value: '96.32% / 94.38%' },
       { label: 'Volatility', value: 'High' },
       { label: 'Max win', value: '10,000×' },
     ],
     features: [
       {
         title: 'Corrupted Hunter',
-        text: 'A base-game wild that expands to fill its reel when it is part of a win and carries a 2x to 100x multiplier. Fill its three stacks to earn a respin where it stays sticky.',
+        text: 'A base game Wild that expands to cover its reel when part of a win, with a multiplier of 2x to 100x. Filling its 3 stacks triggers a respin where it stays sticky.',
       },
       {
         title: 'Night of the Hunt',
-        text: 'Three scatters trigger a hold-and-win bonus with three lives. Bonus Demons land with multipliers that build the total multiplier, and a full grid adds 500x.',
+        text: 'Land 3 bonus scatters to trigger the bonus game with 3 lives. Every bonus symbol that lands resets the lives, and a full grid of Bonus Demons adds 500x.',
       },
       {
         title: 'Bonus symbols',
-        text: 'Collector gathers every Bonus Demon multiplier, Gun Ability doubles one demon up to three times, and Gates of Hell starts at 5x and doubles as feature symbols land.',
+        text: 'The Collector collects all Bonus Demon multipliers on the grid. The Gun doubles one demon’s multiplier up to 3 times. Gates of Hell starts at 5x and doubles with each bonus symbol.',
       },
       {
         title: 'Divine Retribution',
-        text: 'With the Guardian Statue active, losing all lives doubles every Bonus Demon multiplier, adds them to the total and restores the lives to three.',
+        text: 'If the Guardian Statue is active when all lives are lost, all Bonus Demon multipliers are doubled and added to the total, and the lives refill to 3.',
       },
     ],
     details: [
@@ -134,14 +138,17 @@ export const games: Game[] = [
       { label: 'Grid size', value: '5×3' },
       { label: 'Win type', value: '9 paylines' },
       { label: 'Volatility', value: 'High' },
-      { label: 'RTP', value: '96.32%' },
+      { label: 'RTP', value: '96.32% / 94.38%' },
       { label: 'Hit rate', value: '33.3%' },
       { label: 'Max win', value: '10,000× bet' },
       { label: 'Bet levels', value: '€0.10 – €100' },
       {
-        label: 'Bonus features',
-        value:
-          'Corrupted Hunter wilds, Night of the Hunt bonus, Divine Retribution, FeatureSpins',
+        label: 'Bonus buy options',
+        value: [
+          'BonusHunt FeatureSpins™',
+          'Corrupted Hunter FeatureSpins™',
+          'Night of the Hunt',
+        ],
       },
     ],
   },
