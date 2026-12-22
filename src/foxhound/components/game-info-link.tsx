@@ -1,13 +1,14 @@
 'use client';
 
-import Link from 'next/link';
 import type { GameSlug } from '../games';
 
 export const GAME_INFO_EVENT = 'fh:game-info';
 
 /**
- * Links to a game's info panel on the games page. The event covers the case
- * where that page is already open, since Next.js changes the hash silently.
+ * Links to a game's info panel on the games page. A plain link on purpose: on
+ * Netlify, next/link reuses the first prefetched /games#... address for every
+ * game, so Mortal Oath opened Crown of the Undying. The event reopens a panel
+ * that was closed while its hash was still in the address bar.
  */
 export function GameInfoLink({
   slug,
@@ -19,7 +20,7 @@ export function GameInfoLink({
   children: React.ReactNode;
 }) {
   return (
-    <Link
+    <a
       href={`/games#${slug}`}
       className={className}
       onClick={() =>
@@ -27,6 +28,6 @@ export function GameInfoLink({
       }
     >
       {children}
-    </Link>
+    </a>
   );
 }

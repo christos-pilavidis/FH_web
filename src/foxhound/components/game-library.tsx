@@ -120,7 +120,11 @@ function GameInfo({ game, onClose }: { game: Game; onClose: () => void }) {
               {game.details.map(({ label, value }) => (
                 <tr key={label}>
                   <th scope="row">{label}</th>
-                  <td>{value}</td>
+                  <td>
+                    {[value].flat().map((line) => (
+                      <div key={line}>{line}</div>
+                    ))}
+                  </td>
                 </tr>
               ))}
             </tbody>

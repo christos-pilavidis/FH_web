@@ -187,7 +187,6 @@ export function PlayThumb({
         <span className="fh-play-icon">
           <PlayArtIcon />
         </span>
-        <span className="fh-play-text">Play demo</span>
       </span>
     </button>
   );
