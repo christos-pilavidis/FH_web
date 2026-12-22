@@ -49,23 +49,23 @@ export const games: Game[] = [
     features: [
       {
         title: 'The Mark',
-        text: 'At the start of each spin, The Mark appears on one random grid position. When a high-paying symbol lands on it, that symbol’s feature is activated.',
+        text: 'At the start of each spin, The Mark appears on a random position on the grid. When a character symbol lands on The Mark, even during a cascade, it activates its unique ability.',
       },
       {
         title: 'Archer',
-        text: 'When the Archer lands on The Mark, it shoots 3 Wild symbols onto random positions. They remain until they are part of a winning cluster or the round ends.',
+        text: 'Activating the Archer ability shoots 3 Wild symbols onto random positions, which remain on the grid until they are part of a winning cluster or the round ends.',
       },
       {
         title: 'Sarcophagus',
-        text: 'When the Priestess lands on The Mark, a random symbol becomes a Sarcophagus that acts as a Wild. At the bottom of the grid, it reveals a prize of 10x to 500x the bet.',
+        text: 'Activating the Sarcophagus ability transforms a random symbol into a Sarcophagus, which acts as a Wild and stays on the grid even when part of a win. When it reaches the bottom, it opens to award an instant prize of 10x to 500x the bet.',
       },
       {
         title: 'Sword',
-        text: 'When the Knight lands on The Mark, 3 swords drop after all wins are processed. Each one clears its reel, except Wilds and Sarcophagus symbols, so new symbols can cascade.',
+        text: 'Activating the Sword ability sends 3 swords crashing onto the grid after all wins, with 1 always striking The Mark’s reel. Each sword clears its entire reel except Wild and Sarcophagus symbols. In the bonus game, swords strike every reel!',
       },
       {
         title: 'Total Multiplier',
-        text: 'Each winning cluster fills 1 stack, or 3 stacks if it includes The Mark. For every 3 filled stacks, a random multiplier of 2x to 100x is added.',
+        text: 'Every winning cluster fills 1 multiplier stack, or 3 if The Mark is part of the win. Each time 3 stacks are filled, the multiplier wheel awards a random multiplier from 2x up to 100x, which is added to the Total Multiplier.',
       },
       {
         title: 'Reign of the Usurper',
@@ -118,19 +118,27 @@ export const games: Game[] = [
     features: [
       {
         title: 'Corrupted Hunter',
-        text: 'A base game Wild that expands to cover its reel when part of a win, with a multiplier of 2x to 100x. Filling its 3 stacks triggers a respin where it stays sticky.',
+        text: 'Corrupted Hunter symbols act as Wilds in the base game and expand to cover the entire reel when part of a win, revealing a random multiplier from 2x up to 100x. Each winning line fills a stack, and filling all 3 triggers a respin with the Corrupted Hunter held sticky.',
       },
       {
         title: 'Night of the Hunt',
-        text: 'Land 3 bonus scatters to trigger the bonus game with 3 lives. Every bonus symbol that lands resets the lives, and a full grid of Bonus Demons adds 500x.',
+        text: 'Landing 3 BONUS scatter symbols activates Night of the Hunt, with 3 lives that refill each time a bonus symbol lands. Bonus Demons land with multipliers and stay sticky, building the Total Multiplier. Fill the entire grid with demons to add another 500x!',
       },
       {
-        title: 'Bonus symbols',
-        text: 'The Collector collects all Bonus Demon multipliers on the grid. The Gun doubles one demon’s multiplier up to 3 times. Gates of Hell starts at 5x and doubles with each bonus symbol.',
+        title: 'Collector',
+        text: 'Landing the Collector gathers every Bonus Demon multiplier on the grid and adds them to its own. It then stays sticky and acts as a Bonus Demon itself.',
+      },
+      {
+        title: 'Gun Ability',
+        text: 'Activating the Gun Ability targets 1 Bonus Demon on the grid and fires up to 3 shots, with each shot doubling the demon’s multiplier.',
+      },
+      {
+        title: 'Gates of Hell',
+        text: 'Gates of Hell lands with a 5x multiplier that doubles each time a bonus symbol lands. Once a life is lost, it is all added to the Total Multiplier.',
       },
       {
         title: 'Divine Retribution',
-        text: 'If the Guardian Statue is active when all lives are lost, all Bonus Demon multipliers are doubled and added to the total, and the lives refill to 3.',
+        text: 'Filling all 4 stacks of the Guardian Statue awakens Divine Retribution. When the last life is lost, every Bonus Demon multiplier is doubled and added to the Total Multiplier, the grid is cleared and all 3 lives are restored.',
       },
     ],
     details: [
