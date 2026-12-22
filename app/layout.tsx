@@ -1,8 +1,7 @@
 import './globals.css';
 import { Metadata } from 'next';
-import { primary, secondary } from '@/fonts';
+import { fhDisplay, fhMono, fhSans, primary, secondary } from '@/fonts';
 import { AOSInit } from '@/src/utils/aos';
-import { ScrollToTopButton } from '@/src/components/scroll-to-top';
 import { cn } from '@/src/utils/shadcn';
 import { Toaster } from 'sonner';
 import { ThemeProvider } from '@/src/components/theme-provider';
@@ -25,11 +24,14 @@ export default async function RootLayout({ children }: Props) {
         'dark',
         primary.variable,
         secondary.variable,
+        fhDisplay.variable,
+        fhSans.variable,
+        fhMono.variable,
         'text-base leading-[1.875] text-accent-800 [&.dark]:text-body'
       )}
     >
-      <AOSInit />
       <body>
+        <AOSInit />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -41,7 +43,7 @@ export default async function RootLayout({ children }: Props) {
               'bg-white text-accent-800 dark:bg-accent-900 dark:text-body'
             )}
           >
-            <main>{children}</main>
+            {children}
           </div>
         </ThemeProvider>
         <Toaster
@@ -50,7 +52,6 @@ export default async function RootLayout({ children }: Props) {
           closeButton
           visibleToasts={9}
         />
-        <ScrollToTopButton />
       </body>
     </html>
   );
