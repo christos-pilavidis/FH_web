@@ -1,33 +1,6 @@
-import { Footer } from '@/src/layout/footer/v2';
-import { MainHeader } from '@/src/layout/header';
-import { ContactSection } from '@/src/sections/contact/v2';
-import { HeroSection } from '@/src/sections/hero/v4';
-import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 
-export const metadata: Metadata = {
-  title: 'Foxhound Games',
-  description: '',
-};
-
+// Contact now lives on the home page. This keeps old links to /contact working.
 export default function Page() {
-  return (
-    <>
-      <MainHeader version="1" />
-      <HeroSection
-        title="Contact Us"
-        breadcrumbItems={[
-          {
-            label: 'Home',
-            href: '/',
-          },
-          {
-            label: 'Contact Us',
-          },
-        ]}
-      />
-      <ContactSection />
-
-      <Footer />
-    </>
-  );
+  redirect('/#contact');
 }

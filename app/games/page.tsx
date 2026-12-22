@@ -1,31 +1,22 @@
-import { Footer } from '@/src/layout/footer/v2';
-import { MainHeader } from '@/src/layout/header';
-import { HeroSection } from '@/src/sections/hero/v3';
-import { TeamSection } from '@/src/sections/team/grid';
 import { Metadata } from 'next';
+import { GameLibrary } from '@/src/foxhound/components/game-library';
+import { ComingSoonCard } from '@/src/foxhound/components/game-parts';
+import { SiteShell } from '@/src/foxhound/components/site-shell';
 
 export const metadata: Metadata = {
-  title: 'Foxhound Games',
+  title: 'Games | Foxhound Games',
+  description:
+    'Play free demos of Crown of the Undying and Mortal Oath, and see features, RTP and game details.',
 };
 
 export default function Page() {
   return (
-    <>
-      <MainHeader version="1" />
-      <HeroSection
-        title="Games"
-        breadcrumbItems={[
-          {
-            label: 'Home',
-            href: '/',
-          },
-          {
-            label: 'Games',
-          },
-        ]}
-      />
-      {<TeamSection />}
-      <Footer />
-    </>
+    <SiteShell>
+      <section className="fh-wrap fh-games">
+        <h1 className="fh-h1">Games</h1>
+        <GameLibrary />
+        <ComingSoonCard headingLevel="h2" />
+      </section>
+    </SiteShell>
   );
 }
