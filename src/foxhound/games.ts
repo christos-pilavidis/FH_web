@@ -49,23 +49,23 @@ export const games: Game[] = [
     features: [
       {
         title: 'The Mark',
-        text: 'At the start of each spin, The Mark appears on a random position on the grid. When a character symbol lands on The Mark, even during a cascade, it activates its unique ability.',
+        text: 'At the start of each spin, The Mark appears on a random position on the grid. When a character symbol lands on The Mark, it activates its ability.',
       },
       {
         title: 'Archer',
-        text: 'Activating the Archer ability shoots 3 Wild symbols onto random positions, which remain on the grid until they are part of a winning cluster or the round ends.',
+        text: 'Activating the Archer ability shoots 3 Wild symbols onto random positions on the grid, which remain until they are part of a winning cluster or the round ends. In Reign of the Usurper, the Archer shoots 5 Wild symbols instead of 3.',
       },
       {
         title: 'Sarcophagus',
-        text: 'Activating the Sarcophagus ability transforms a random symbol into a Sarcophagus, which acts as a Wild and stays on the grid even when part of a win. When it reaches the bottom, it opens to award an instant prize of 10x to 500x the bet.',
+        text: 'Activating the Sarcophagus ability transforms a random symbol into a Sarcophagus Prize symbol. It acts as a Wild, remains on the grid after wins and awards a hidden prize of 10x to 500x the bet when it reaches the bottom of the grid. In Reign of the Usurper, the ability transforms 2 vertically adjacent symbols into a single Sarcophagus Prize symbol.',
       },
       {
         title: 'Sword',
-        text: 'Activating the Sword ability sends 3 swords crashing onto the grid after all wins, with 1 always striking The Mark’s reel. Each sword clears its entire reel except Wild and Sarcophagus symbols. In the bonus game, swords strike every reel!',
+        text: 'Activating the Sword ability drops 3 swords onto the grid after all wins are processed, with one always landing on the reel containing The Mark. Each sword clears its reel except Wild and Sarcophagus Prize symbols. In Reign of the Usurper, swords drop onto all reels.',
       },
       {
         title: 'Total Multiplier',
-        text: 'Every winning cluster fills 1 multiplier stack, or 3 if The Mark is part of the win. Each time 3 stacks are filled, the multiplier wheel awards a random multiplier from 2x up to 100x, which is added to the Total Multiplier.',
+        text: 'Each winning cluster fills 1 multiplier stack. If The Mark is part of a winning cluster, 3 stacks are filled instead. After all wins are processed, the multiplier wheel awards a random multiplier from 2x to 100x for every 3 filled stacks, adding it to the Total Multiplier.',
       },
       {
         title: 'Reign of the Usurper',
@@ -84,8 +84,8 @@ export const games: Game[] = [
       {
         label: 'Bonus buy options',
         value: [
-          'BonusHunt FeatureSpins™',
-          'Hallowed Death FeatureSpins™',
+          'BonusHunt FeatureSpins',
+          'Hallowed Death FeatureSpins',
           'Reign of the Usurper',
         ],
       },
@@ -118,27 +118,27 @@ export const games: Game[] = [
     features: [
       {
         title: 'Corrupted Hunter',
-        text: 'Corrupted Hunter symbols act as Wilds in the base game and expand to cover the entire reel when part of a win, revealing a random multiplier from 2x up to 100x. Each winning line fills a stack, and filling all 3 triggers a respin with the Corrupted Hunter held sticky.',
+        text: 'The Corrupted Hunter acts as a Wild in the base game, expanding to cover its entire reel if the expansion contributes to a win and revealing a random multiplier from 2x to 100x. Each winning line involving the Corrupted Hunter fills 1 stack. Filling all 3 stacks triggers a respin.',
       },
       {
         title: 'Night of the Hunt',
-        text: 'Landing 3 BONUS scatter symbols activates Night of the Hunt, with 3 lives that refill each time a bonus symbol lands. Bonus Demons land with multipliers and stay sticky, building the Total Multiplier. Fill the entire grid with demons to add another 500x!',
+        text: 'Land 3 Bonus Scatter symbols to activate Night of the Hunt. The bonus starts with 3 lives that reset each time a bonus feature symbol lands. Bonus Demons land with multipliers and remain sticky, contributing to the Total Multiplier. Filling the grid with Bonus Demons adds an additional 500x multiplier.',
       },
       {
         title: 'Collector',
-        text: 'Landing the Collector gathers every Bonus Demon multiplier on the grid and adds them to its own. It then stays sticky and acts as a Bonus Demon itself.',
+        text: 'The Collector combines all Bonus Demon multipliers on the grid into its own multiplier without removing their original values. It then acts as a Bonus Demon and remains sticky.',
       },
       {
         title: 'Gun Ability',
-        text: 'Activating the Gun Ability targets 1 Bonus Demon on the grid and fires up to 3 shots, with each shot doubling the demon’s multiplier.',
+        text: 'The Gun Ability targets a Bonus Demon symbol and fires up to 3 shots, doubling its multiplier with each shot.',
       },
       {
         title: 'Gates of Hell',
-        text: 'Gates of Hell lands with a 5x multiplier that doubles each time a bonus symbol lands. Once a life is lost, it is all added to the Total Multiplier.',
+        text: 'The Gates of Hell symbol lands with a 5x multiplier that doubles each time a bonus feature symbol lands. Once a life is consumed, its multiplier is added to the Total Multiplier and the symbol is removed on the next spin.',
       },
       {
         title: 'Divine Retribution',
-        text: 'Filling all 4 stacks of the Guardian Statue awakens Divine Retribution. When the last life is lost, every Bonus Demon multiplier is doubled and added to the Total Multiplier, the grid is cleared and all 3 lives are restored.',
+        text: 'Filling all 4 stacks of the Guardian Statue activates Divine Retribution. When all 3 lives are consumed, all Bonus Demon multipliers are doubled and added to the Total Multiplier. The grid is cleared and all 3 lives are restored.',
       },
     ],
     details: [
@@ -153,8 +153,8 @@ export const games: Game[] = [
       {
         label: 'Bonus buy options',
         value: [
-          'BonusHunt FeatureSpins™',
-          'Corrupted Hunter FeatureSpins™',
+          'BonusHunt FeatureSpins',
+          'Corrupted Hunter FeatureSpins',
           'Night of the Hunt',
         ],
       },
