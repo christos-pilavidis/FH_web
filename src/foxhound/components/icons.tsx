@@ -104,3 +104,36 @@ export function ExpandIcon({ size = 16 }: IconProps) {
     </Stroke>
   );
 }
+
+export function InstagramIcon({ size = 21 }: IconProps) {
+  return (
+    <Stroke size={size}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
+    </Stroke>
+  );
+}
+
+export function LinkedInIcon({ size = 21 }: IconProps) {
+  return (
+    <Stroke size={size}>
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path d="M8 10.5V17M8 7.2v.2M12 17v-6.5M12 13.5c0-1.8 1-2.9 2.4-2.9 1.5 0 2.1 1 2.1 2.7V17" />
+    </Stroke>
+  );
+}
+
+export function XIcon({ size = 19 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}

@@ -92,10 +92,10 @@ export default function Page() {
         <div className="fh-touch-row">
           <div data-fh-mark aria-hidden="true" className="fh-touch-mark">
             <Image
-              src="/assets/images/foxhound/fox-mark.png"
+              src="/assets/images/foxhound/fox-mark.svg"
               alt=""
-              width={164}
-              height={215}
+              width={165}
+              height={216}
             />
           </div>
           <div className="fh-touch-body">

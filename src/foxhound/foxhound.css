@@ -235,16 +235,10 @@ body {
 .fh-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
-.fh-brand-mark {
-  height: 34px;
-  width: auto;
-}
-
-.fh-brand-word {
-  height: 24px;
+.fh-brand-logo {
+  height: 36px;
   width: auto;
 }
 
@@ -319,8 +313,31 @@ body {
 }
 
 .fh-foot-logo {
-  height: 88px;
+  height: 48px;
   width: auto;
+}
+
+.fh-socials {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.fh-foot .fh-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(244, 239, 230, 0.24);
+  border-radius: 50%;
+  transition: border-color 0.2s;
+}
+
+.fh-foot .fh-social:hover {
+  border-color: var(--fh-bone);
 }
 
 .fh-foot-col {

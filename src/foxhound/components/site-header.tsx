@@ -52,20 +52,12 @@ export function SiteHeader() {
           className="fh-brand"
         >
           <Image
-            src="/assets/images/foxhound/fox-mark.png"
+            src="/assets/images/foxhound/foxhound-logo.svg"
             alt=""
-            width={164}
-            height={215}
+            width={775}
+            height={157}
             priority
-            className="fh-brand-mark"
-          />
-          <Image
-            src="/assets/images/foxhound/wordmark.png"
-            alt=""
-            width={627}
-            height={142}
-            priority
-            className="fh-brand-word"
+            className="fh-brand-logo"
           />
         </Link>
         <div
