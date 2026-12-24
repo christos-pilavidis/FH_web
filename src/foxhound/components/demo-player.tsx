@@ -110,10 +110,10 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
                 <div className="fh-player-bar">
                   <div className="fh-player-name">
                     <Image
-                      src="/assets/images/foxhound/fox-mark.png"
+                      src="/assets/images/foxhound/fox-mark.svg"
                       alt=""
-                      width={164}
-                      height={215}
+                      width={165}
+                      height={216}
                     />
                     <Dialog.Title className="fh-player-title">
                       {game.title}

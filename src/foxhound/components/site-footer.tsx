@@ -2,6 +2,21 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { games } from '../games';
 import { GameInfoLink } from './game-info-link';
+import { InstagramIcon, LinkedInIcon, XIcon } from './icons';
+
+const socials = [
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/foxhound_games/',
+    Icon: InstagramIcon,
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/foxhound-games/',
+    Icon: LinkedInIcon,
+  },
+  { name: 'X', href: 'https://x.com/Foxhound_Games', Icon: XIcon },
+];
 
 export function SiteFooter() {
   return (
@@ -10,12 +25,26 @@ export function SiteFooter() {
         <div className="fh-foot">
           <div>
             <Image
-              src="/assets/images/foxhound/logo-full.png"
+              src="/assets/images/foxhound/foxhound-logo.svg"
               alt="Foxhound Games"
-              width={627}
-              height={379}
+              width={775}
+              height={157}
               className="fh-foot-logo"
             />
+            <div className="fh-socials">
+              {socials.map(({ name, href, Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Foxhound Games on ${name}`}
+                  className="fh-social"
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
           </div>
           <div className="fh-foot-col">
             <span className="fh-foot-title">Games</span>
