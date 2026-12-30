@@ -5,14 +5,14 @@ import { PlayButton, PlayThumb } from '@/src/foxhound/components/demo-player';
 import { DigitBackdrop } from '@/src/foxhound/components/effect-canvases';
 import { GameInfoLink } from '@/src/foxhound/components/game-info-link';
 import {
-  ComingSoonCard,
   GameStats,
+  NextGameCard,
   StatusTag,
 } from '@/src/foxhound/components/game-parts';
 import { HellScene } from '@/src/foxhound/components/hell-scene';
 import { ArrowIcon, DownIcon, MailIcon } from '@/src/foxhound/components/icons';
 import { SiteShell } from '@/src/foxhound/components/site-shell';
-import { games } from '@/src/foxhound/games';
+import { games, hellFromAbove } from '@/src/foxhound/games';
 
 export const metadata: Metadata = {
   title: 'Foxhound Games',
@@ -83,7 +83,14 @@ export default function Page() {
               </div>
             </article>
           ))}
-          <ComingSoonCard headingLevel="h3" />
+          <NextGameCard headingLevel="h3">
+            <GameInfoLink
+              slug={hellFromAbove.slug}
+              className="fh-btn fh-btn--ghost"
+            >
+              Game info
+            </GameInfoLink>
+          </NextGameCard>
         </div>
       </section>
 

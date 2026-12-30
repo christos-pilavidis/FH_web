@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import { GameLibrary } from '@/src/foxhound/components/game-library';
-import { ComingSoonCard } from '@/src/foxhound/components/game-parts';
 import { SiteShell } from '@/src/foxhound/components/site-shell';
 
 export const metadata: Metadata = {
@@ -15,7 +14,6 @@ export default function Page() {
       <section className="fh-wrap fh-games">
         <h1 className="fh-h1">Games</h1>
         <GameLibrary />
-        <ComingSoonCard headingLevel="h2" />
       </section>
     </SiteShell>
   );

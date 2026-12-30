@@ -9,14 +9,17 @@ import {
   useRef,
   useState,
 } from 'react';
-import { games, type Game, type GameSlug } from '../games';
+import { games, hellFromAbove, type Game, type GameSlug } from '../games';
 import { CloseIcon, ExpandIcon, PlayArtIcon, PlayIcon } from './icons';
 
 const AGE_KEY = 'ageConfirmed';
 
-function demoUrl(gameId: number, isMobile: boolean): string {
+function demoUrl({ gameId, staging }: Game, isMobile: boolean): string {
   const channel = isMobile ? 'mobile' : 'desktop';
-  return `https://static-live.hacksawgaming.com/launcher/static-launcher.html?gameid=${gameId}&channel=${channel}&language=en&partner=bigwinboard&mode=demo&token=123`;
+  const [server, partner] = staging
+    ? ['static-stg', 'stg']
+    : ['static-live', 'bigwinboard'];
+  return `https://${server}.hacksawgaming.com/launcher/static-launcher.html?gameid=${gameId}&channel=${channel}&language=en&partner=${partner}&mode=demo&token=123`;
 }
 
 const DemoContext = createContext<(slug: GameSlug) => void>(() => {});
@@ -38,7 +41,9 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     }
     setIsMobile(window.innerWidth <= 768);
     setExpanded(false);
-    setGame(games.find((g) => g.slug === slug) ?? null);
+    setGame(
+      [...games, hellFromAbove].find((g) => g.slug === slug) ?? null
+    );
   }, []);
 
   const confirmAge = () => {
@@ -136,7 +141,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
                 </div>
                 <div className="fh-player-box">
                   <iframe
-                    src={demoUrl(game.gameId, isMobile)}
+                    src={demoUrl(game, isMobile)}
                     title={`${game.title} demo`}
                     allow="autoplay; fullscreen"
                   />
@@ -150,13 +155,19 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function PlayButton({ slug }: { slug: GameSlug }) {
+export function PlayButton({
+  slug,
+  className = 'fh-btn--light',
+}: {
+  slug: GameSlug;
+  className?: string;
+}) {
   const play = useContext(DemoContext);
   return (
     <button
       type="button"
       onClick={() => play(slug)}
-      className="fh-btn fh-btn--light"
+      className={`fh-btn ${className}`}
     >
       <PlayIcon />
       Play demo

@@ -1,3 +1,5 @@
+import { hellFromAbove } from '../games';
+import { PlayButton } from './demo-player';
 import { Embers } from './effect-canvases';
 
 const ART = '/assets/images/foxhound';
@@ -48,6 +50,7 @@ export function HellScene() {
           </picture>
         </div>
       </div>
+      <PlayButton slug={hellFromAbove.slug} className="fh-hell-play" />
     </section>
   );
 }

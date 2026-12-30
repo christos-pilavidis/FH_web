@@ -550,6 +550,35 @@ body {
   width: 25.4%;
 }
 
+.fh-site .fh-hell-play {
+  position: absolute;
+  z-index: 3;
+  left: 23%;
+  bottom: 5%;
+  border: 1px solid rgba(244, 239, 230, 0.55);
+  background: rgba(8, 8, 11, 0.55);
+  color: var(--fh-bone);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  filter: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* lifts like the other buttons */
+.fh-site .fh-hell-play:hover {
+  transform: translate(-50%, -2px);
+}
+
+/* slides in with the mouse on the banner; on touch screens it is always there */
+@media (hover: hover) {
+  .fh-hell:not(:hover) .fh-hell-play:not(:focus-visible) {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+}
+
 .fh-hell-logo img,
 .fh-hell-drop img {
   width: 100%;
@@ -649,10 +678,6 @@ body {
   gap: 26px;
 }
 
-.fh-row-body--hell {
-  background: linear-gradient(115deg, #4a220c 0%, #1c120d 52%, #0e0e13 100%);
-}
-
 .fh-row-title {
   font-weight: 800;
   font-size: 46px;
@@ -665,6 +690,17 @@ body {
   font-size: 17px;
   line-height: 1.6;
   color: var(--fh-text);
+}
+
+/* two RTPs, volatility and max win on one line */
+@media (min-width: 1181px) {
+  .fh-row--wide .fh-stats {
+    gap: 16px 28px;
+  }
+
+  .fh-row--wide .fh-stats dd {
+    font-size: 22px;
+  }
 }
 
 .fh-row .fh-btns {
@@ -880,6 +916,15 @@ body {
   margin-top: 56px;
 }
 
+.fh-posts-wide {
+  order: 3;
+  grid-column: 1 / -1;
+}
+
+.fh-posts-wide + .fh-info {
+  order: 4;
+}
+
 .fh-post {
   order: 1;
   display: flex;
@@ -943,10 +988,6 @@ body {
 
 .fh-post .fh-btns {
   margin-top: 28px;
-}
-
-.fh-games .fh-row {
-  margin-top: 24px;
 }
 
 @media (hover: hover) {
@@ -1029,6 +1070,14 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 64px;
+}
+
+.fh-info-head + .fh-info-grid {
+  margin-top: 36px;
+}
+
+.fh-info-grid > :only-child {
+  grid-column: 1 / -1;
 }
 
 .fh-site .fh-info-sub {
@@ -1655,6 +1704,26 @@ body {
     width: calc(169px + 5.35vw);
   }
 
+  .fh-site .fh-hell-play {
+    left: calc(16.6vw + 43px);
+    bottom: 14px;
+    gap: 7px;
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+
+  /* easier to hit with a thumb than it looks */
+  .fh-hell-play::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+
+  .fh-hell-play svg {
+    width: 11px;
+    height: 11px;
+  }
+
   .fh-row,
   .fh-row--flip,
   .fh-row--wide {
@@ -1693,7 +1762,9 @@ body {
 
   /* each info panel opens right under its own game */
   .fh-post,
-  .fh-info {
+  .fh-info,
+  .fh-posts-wide,
+  .fh-posts-wide + .fh-info {
     order: 0;
   }
 
