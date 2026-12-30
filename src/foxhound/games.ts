@@ -1,10 +1,15 @@
-export type GameSlug = 'crown-of-the-undying' | 'mortal-oath';
+export type GameSlug =
+  | 'crown-of-the-undying'
+  | 'mortal-oath'
+  | 'hell-from-above';
 
 export interface Game {
   slug: GameSlug;
   title: string;
   /** Game id used by the Hacksaw demo launcher. */
   gameId: number;
+  /** True while the demo is only on Hacksaw's staging server. */
+  staging?: boolean;
   status: string;
   theme: string;
   keyArt: { src: string; width: number; height: number };
@@ -43,7 +48,7 @@ export const games: Game[] = [
       'Set in a fallen kingdom ruled by the Usurper, Crown of the Undying is a 6×5 cluster-pays slot with cascading wins. Every spin marks one position on the grid, and a high-paying symbol landing on The Mark activates its ability. Three FS symbols trigger Reign of the Usurper, 10 free spins with enhanced abilities and a max win of 10,000x the bet.',
     stats: [
       { label: 'RTP', value: '96.26% / 94.33%' },
-      { label: 'Volatility', value: 'High' },
+      { label: 'Volatility', value: 'Very high' },
       { label: 'Max win', value: '10,000×' },
     ],
     features: [
@@ -76,7 +81,7 @@ export const games: Game[] = [
       { label: 'Release date', value: '28 July 2026' },
       { label: 'Grid size', value: '6×5' },
       { label: 'Win type', value: 'Cluster pays (5+ symbols)' },
-      { label: 'Volatility', value: 'High' },
+      { label: 'Volatility', value: 'Very high' },
       { label: 'RTP', value: '96.26% / 94.33%' },
       { label: 'Hit rate', value: '17.21%' },
       { label: 'Max win', value: '10,000× bet' },
@@ -112,7 +117,7 @@ export const games: Game[] = [
       'Set in a demon-haunted version of Japan’s Sengoku period, Mortal Oath is a 5×3 slot with 9 fixed paylines. Corrupted Hunter wilds expand with multipliers from 2x to 100x, and three scatters trigger Night of the Hunt, a hold-and-win bonus with a max win of 10,000x the bet.',
     stats: [
       { label: 'RTP', value: '96.32% / 94.38%' },
-      { label: 'Volatility', value: 'High' },
+      { label: 'Volatility', value: 'Very high' },
       { label: 'Max win', value: '10,000×' },
     ],
     features: [
@@ -145,7 +150,7 @@ export const games: Game[] = [
       { label: 'Release date', value: 'February 2026' },
       { label: 'Grid size', value: '5×3' },
       { label: 'Win type', value: '9 paylines' },
-      { label: 'Volatility', value: 'High' },
+      { label: 'Volatility', value: 'Very high' },
       { label: 'RTP', value: '96.32% / 94.38%' },
       { label: 'Hit rate', value: '33.3%' },
       { label: 'Max win', value: '10,000× bet' },
@@ -162,6 +167,75 @@ export const games: Game[] = [
   },
 ];
 
+// The next game. It is shown on its own wide card, below the released games.
+export const hellFromAbove: Game = {
+  slug: 'hell-from-above',
+  title: 'Hell From Above',
+  gameId: 2918,
+  // remove this line when Hacksaw puts the game on the live server
+  staging: true,
+  status: 'Coming soon',
+  theme: '22 February 2027',
+  keyArt: { src: `${ART}/hell-key-art.webp`, width: 840, height: 500 },
+  squareArt: { src: `${ART}/hell-key-art.webp`, width: 840, height: 500 },
+  cardBackground:
+    'linear-gradient(115deg, #4A220C 0%, #1C120D 52%, #0E0E13 100%)',
+  summary:
+    'A 5×5 slot with 19 paylines, set deep in enemy territory. Airstrike Wilds expand with multipliers that double for every Target symbol covered, and three FS symbols trigger the Hot Lead Express bonus.',
+  teaser: 'A 5×5 slot with 19 paylines, set deep in enemy territory.',
+  intro:
+    'Caught deep in enemy territory, a battle-scarred bomber faces enemy aircraft closing in from all sides. Hell From Above is a 5×5 slot with 19 paylines and expanding Airstrike Wilds. Three FS symbols trigger Hot Lead Express, and a max win of 10,000x the bet is available in all game modes.',
+  stats: [
+    { label: 'RTP', value: '96.37% / 94.28%' },
+    { label: 'Volatility', value: 'High' },
+    { label: 'Max win', value: '10,000×' },
+  ],
+  features: [
+    {
+      title: 'Airstrike',
+      text: 'The Airstrike symbol acts as a Wild and marks up to 4 symbol types as Targets. If it can form a win, it expands upwards with a random multiplier from 2x to 20x, which doubles for each Target symbol covered.',
+    },
+    {
+      title: 'Hot Lead Express',
+      text: 'Land 3 FS scatters to start the bonus game with 3 lives and 1 shield. Each round, 3 enemy aircraft appear with multipliers from 15x to 200x. Destroying an aircraft adds its multiplier to the Total Multiplier and restores 1 life. Surviving aircraft attack, and the bonus continues until all lives and shields are lost.',
+    },
+    {
+      title: 'Attack',
+      text: 'The Attack symbol targets the enemy aircraft at its reel position. It can land with a multiplier from 2x to 250x, which multiplies the multiplier of the aircraft it destroys.',
+    },
+    {
+      title: 'Shield',
+      text: 'Each Shield symbol adds 1 shield, up to a maximum of 3. Each shield absorbs 1 damage before a life is lost.',
+    },
+    {
+      title: 'Wingman',
+      text: 'The Wingman symbol destroys all remaining enemy aircraft and collects their multipliers. It can land with a multiplier from 2x to 250x, and any Attack multipliers are added to it.',
+    },
+    {
+      title: 'Bombs Away',
+      text: 'Each destroyed aircraft fills 1 stack. When 4 stacks are filled, up to 3 bombs drop on ground targets with multipliers from 5x to 250x. Each hit adds its multiplier to the Total Multiplier, and any remaining aircraft retreat without attacking.',
+    },
+  ],
+  details: [
+    { label: 'Release date', value: '22 February 2027' },
+    { label: 'Grid size', value: '5×5' },
+    { label: 'Win type', value: '19 paylines' },
+    { label: 'Volatility', value: 'High' },
+    { label: 'RTP', value: '96.37% / 94.28%' },
+    { label: 'Hit rate', value: '26.13%' },
+    { label: 'Max win', value: '10,000× bet' },
+    { label: 'Bet levels', value: '€0.10 – €100' },
+    {
+      label: 'Bonus buy options',
+      value: [
+        'BonusHunt FeatureSpins',
+        'Airstrike FeatureSpins',
+        'Hot Lead Express',
+      ],
+    },
+  ],
+};
+
 export function isGameSlug(value: string): value is GameSlug {
-  return games.some((game) => game.slug === value);
+  return [...games, hellFromAbove].some((game) => game.slug === value);
 }
