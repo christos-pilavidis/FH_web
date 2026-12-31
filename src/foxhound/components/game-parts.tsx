@@ -42,7 +42,11 @@ export function NextGameCard({
   return (
     <article className="fh-row fh-row--wide">
       <PlayThumb slug={game.slug} title={game.title}>
-        <Image {...game.keyArt} alt={`${game.title} key art`} />
+        <Image
+          {...game.keyArt}
+          alt={`${game.title} key art`}
+          loading="eager"
+        />
       </PlayThumb>
       <div className="fh-row-body" style={{ background: game.cardBackground }}>
         <div className="fh-meta">

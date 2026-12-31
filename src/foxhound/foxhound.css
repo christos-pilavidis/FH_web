@@ -917,12 +917,11 @@ body {
 }
 
 .fh-posts-wide {
-  order: 3;
   grid-column: 1 / -1;
 }
 
 .fh-posts-wide + .fh-info {
-  order: 4;
+  order: 0;
 }
 
 .fh-post {
@@ -995,7 +994,8 @@ body {
     transform: scale(1.04);
   }
 
-  .fh-post:hover .fh-post-title {
+  .fh-post:hover .fh-post-title,
+  .fh-posts-wide:hover .fh-row-title {
     animation: fh-glitch 0.42s steps(1) 1;
   }
 }
@@ -1059,6 +1059,7 @@ body {
 }
 
 .fh-info-intro {
+  white-space: pre-line;
   max-width: 820px;
   margin: 20px 0 48px;
   font-size: 18px;
@@ -1762,9 +1763,7 @@ body {
 
   /* each info panel opens right under its own game */
   .fh-post,
-  .fh-info,
-  .fh-posts-wide,
-  .fh-posts-wide + .fh-info {
+  .fh-info {
     order: 0;
   }
 
