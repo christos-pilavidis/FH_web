@@ -52,6 +52,14 @@ export default function Page() {
       <section id="games" className="fh-wrap fh-home-games">
         <h2 className="fh-h2 fh-h2--large">Our games</h2>
         <div className="fh-rows">
+          <NextGameCard headingLevel="h3">
+            <GameInfoLink
+              slug={hellFromAbove.slug}
+              className="fh-btn fh-btn--ghost"
+            >
+              Game info
+            </GameInfoLink>
+          </NextGameCard>
           {games.map((game, i) => (
             <article
               key={game.slug}
@@ -83,14 +91,6 @@ export default function Page() {
               </div>
             </article>
           ))}
-          <NextGameCard headingLevel="h3">
-            <GameInfoLink
-              slug={hellFromAbove.slug}
-              className="fh-btn fh-btn--ghost"
-            >
-              Game info
-            </GameInfoLink>
-          </NextGameCard>
         </div>
       </section>
 

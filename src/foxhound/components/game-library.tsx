@@ -60,6 +60,14 @@ export function GameLibrary() {
 
   return (
     <div className="fh-posts">
+      <div className="fh-posts-wide">
+        <NextGameCard headingLevel="h2">
+          {infoButton(hellFromAbove.slug)}
+        </NextGameCard>
+      </div>
+      {openSlug === hellFromAbove.slug && (
+        <GameInfo game={hellFromAbove} onClose={() => setOpenSlug(null)} />
+      )}
       {games.map((game) => {
         const isOpen = openSlug === game.slug;
         return (
@@ -88,14 +96,6 @@ export function GameLibrary() {
           </Fragment>
         );
       })}
-      <div className="fh-posts-wide">
-        <NextGameCard headingLevel="h2">
-          {infoButton(hellFromAbove.slug)}
-        </NextGameCard>
-      </div>
-      {openSlug === hellFromAbove.slug && (
-        <GameInfo game={hellFromAbove} onClose={() => setOpenSlug(null)} />
-      )}
     </div>
   );
 }

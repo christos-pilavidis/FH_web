@@ -167,7 +167,7 @@ export const games: Game[] = [
   },
 ];
 
-// The next game. It is shown on its own wide card, below the released games.
+// The next game. It is shown on its own wide card, above the released games.
 export const hellFromAbove: Game = {
   slug: 'hell-from-above',
   title: 'Hell From Above',
@@ -181,10 +181,11 @@ export const hellFromAbove: Game = {
   cardBackground:
     'linear-gradient(115deg, #4A220C 0%, #1C120D 52%, #0E0E13 100%)',
   summary:
-    'A 5×5 slot with 19 paylines, set deep in enemy territory. Airstrike Wilds expand with multipliers that double for every Target symbol covered, and three FS symbols trigger the Hot Lead Express bonus.',
-  teaser: 'A 5×5 slot with 19 paylines, set deep in enemy territory.',
+    'A 5×5 slot with 19 paylines, featuring devastating airstrikes and aerial battles above the burning ruins of war.',
+  teaser:
+    'A 5×5 slot with 19 paylines, featuring devastating airstrikes and aerial battles above the burning ruins of war.',
   intro:
-    'Caught deep in enemy territory, a battle-scarred bomber faces enemy aircraft closing in from all sides. Hell From Above is a 5×5 slot with 19 paylines and expanding Airstrike Wilds. Three FS symbols trigger Hot Lead Express, and a max win of 10,000x the bet is available in all game modes.',
+    'Caught deep in enemy territory, a battle-scarred bomber faces menacing aircraft closing in from all sides.\nHell From Above is a 5×5 slot with 19 paylines. Airstrike Wilds expand upwards, doubling their multipliers for every Target symbol covered. Three FS symbols trigger Hot Lead Express, where destroying enemy aircraft awards multipliers and restores lives. A max win of 10,000x the bet is available in all game modes.',
   stats: [
     { label: 'RTP', value: '96.37% / 94.28%' },
     { label: 'Volatility', value: 'High' },
